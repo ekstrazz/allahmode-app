@@ -3,12 +3,103 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no" />
-  <meta name="theme-color" content="#0D0D12" />
-  <title>AllahMode · Pink Edition</title>
+  <meta name="theme-color" content="#0B0B10" />
+  <title>AllahMode · Розовая серия</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <!-- Единый набор тонких векторных иконок (stroke-width 1.8) -->
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 10.6 12 3l9 7.6" />
+        <path d="M5.6 9.8V19a1.4 1.4 0 0 0 1.4 1.4h3.1v-4.9h3.8v4.9H17a1.4 1.4 0 0 0 1.4-1.4V9.8" />
+      </symbol>
+      <symbol id="i-monitor" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2.6" y="4.2" width="18.8" height="12.6" rx="2.4" />
+        <path d="M8.8 20.4h6.4M12 16.8v3.6" />
+      </symbol>
+      <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="8.2" r="3.7" />
+        <path d="M4.9 20.3a7.1 7.1 0 0 1 14.2 0" />
+      </symbol>
+      <symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M2.6 12S6.2 5.9 12 5.9 21.4 12 21.4 12 17.8 18.1 12 18.1 2.6 12 2.6 12Z" />
+        <circle cx="12" cy="12" r="3" />
+      </symbol>
+      <symbol id="i-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3.2 3.2 20.8 20.8" />
+        <path d="M10.4 6.1A10.5 10.5 0 0 1 12 6c5.8 0 9.4 6 9.4 6a17.6 17.6 0 0 1-3.3 3.9" />
+        <path d="M6.5 7.5A17.4 17.4 0 0 0 2.6 12S6.2 18 12 18a10 10 0 0 0 3.6-.7" />
+        <path d="M9.9 9.9a3 3 0 0 0 4.2 4.2" />
+      </symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="8.8" y="8.8" width="11" height="11" rx="2.3" />
+        <path d="M6 15.2H5.3A1.3 1.3 0 0 1 4 13.9V5.3A1.3 1.3 0 0 1 5.3 4h8.6A1.3 1.3 0 0 1 15.2 5.3V6" />
+      </symbol>
+      <symbol id="i-key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="7.7" cy="15.6" r="3.6" />
+        <path d="M10.3 13 20.3 3" />
+        <path d="M16.6 6.7 19 9.1" />
+        <path d="M14 9.3 16 11.3" />
+      </symbol>
+      <symbol id="i-swap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M6.5 4.5 3.6 7.4l2.9 2.9" />
+        <path d="M3.6 7.4h10.9a4.2 4.2 0 0 1 4.2 4.2" />
+        <path d="M17.5 19.5l2.9-2.9-2.9-2.9" />
+        <path d="M20.4 16.6H9.5a4.2 4.2 0 0 1-4.2-4.2" />
+      </symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="4.6" y="10.4" width="14.8" height="9.8" rx="2.4" />
+        <path d="M8.1 10.4V7.7a3.9 3.9 0 0 1 7.8 0v2.7" />
+      </symbol>
+      <symbol id="i-zap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M13.4 2.6 4.9 13.2h5.5l-.9 8.2 8.6-10.8h-5.5l.8-8Z" />
+      </symbol>
+      <symbol id="i-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="3" />
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z" />
+      </symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20.6 12a8.6 8.6 0 1 1-2.5-6.1" />
+        <path d="M20.6 3.8v5.2h-5.2" />
+      </symbol>
+      <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3.6v10.9" />
+        <path d="M7.7 10.4 12 14.7l4.3-4.3" />
+        <path d="M4.6 19.6h14.8" />
+      </symbol>
+      <symbol id="i-reset" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3.5 4v5.6h5.6" />
+        <path d="M4.4 13.9a8.4 8.4 0 1 0 1.9-8.7L3.5 8.5" />
+      </symbol>
+      <symbol id="i-ban" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="8.6" />
+        <path d="M5.9 5.9 18.1 18.1" />
+      </symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 5.2v13.6M5.2 12h13.6" />
+      </symbol>
+      <symbol id="i-apps" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3.6" y="3.6" width="7" height="7" rx="2" />
+        <rect x="13.4" y="3.6" width="7" height="7" rx="2" />
+        <rect x="3.6" y="13.4" width="7" height="7" rx="2" />
+        <rect x="13.4" y="13.4" width="7" height="7" rx="2" />
+      </symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="8.5" />
+        <path d="M12 7.4V12l3.1 1.9" />
+      </symbol>
+      <symbol id="i-hash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4.5 9h15M4.5 15h15M10 3.5 8 20.5M16 3.5l-2 17" />
+      </symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3 5 6v5.5c0 4.3 3 7.6 7 9 4-1.4 7-4.7 7-9V6l-7-3Z" />
+      </symbol>
+    </defs>
+  </svg>
+
   <div class="glow glow-a"></div>
   <div class="glow glow-b"></div>
 
@@ -17,9 +108,11 @@
       <div class="brand">
         <span class="brand-dot"></span>
         <span class="brand-text">AllahMode</span>
-        <span class="brand-badge">Pink Edition</span>
+        <span class="brand-badge">Розовая серия</span>
       </div>
-      <button id="refreshBtn" class="icon-btn" title="Обновить">⟳</button>
+      <button id="refreshBtn" class="icon-btn" title="Обновить" aria-label="Обновить">
+        <svg class="ic"><use href="#i-refresh"></use></svg>
+      </button>
     </header>
 
     <main id="views">
@@ -31,83 +124,145 @@
             <div class="user-name" id="homeName">Гость</div>
             <div class="user-sub" id="homeId">ID: —</div>
           </div>
-          <span class="badge" id="homeBadge">Нет ключа</span>
         </div>
 
         <div class="card key-card">
-          <div class="card-title">Ваш ключ доступа</div>
+          <div class="card-title">
+            <svg class="ic"><use href="#i-key"></use></svg>
+            Ваш ключ доступа
+          </div>
           <div class="key-row">
             <code class="key-value" id="keyValue">— нет ключа —</code>
-            <button class="icon-btn" id="eyeBtn" title="Показать / скрыть">👁</button>
+            <button class="icon-btn eye-btn" id="eyeBtn" title="Показать / скрыть" aria-label="Показать или скрыть ключ">
+              <svg class="ic" id="eyeIcon"><use href="#i-eye"></use></svg>
+            </button>
           </div>
           <div class="key-exp" id="keyExp">Активен до: —</div>
-          <div class="btn-row">
-            <button class="btn btn-primary" id="copyBtn">📋 Скопировать ключ</button>
-          </div>
-          <div class="btn-row">
-            <button class="btn btn-ghost" id="activateBtn">🔁 Активировать другой ключ</button>
-          </div>
+          <button class="btn btn-primary btn-wide" id="copyBtn">
+            <svg class="ic"><use href="#i-copy"></use></svg>
+            Скопировать ключ
+          </button>
+          <button class="btn btn-ghost btn-wide" id="activateBtn">
+            <svg class="ic"><use href="#i-swap"></use></svg>
+            Активировать другой ключ
+          </button>
           <div class="activate-box" id="activateBox">
             <input class="input" id="activateInput" placeholder="ALLAH-XXXX-XXXX-XXXX" autocomplete="off" />
             <button class="btn btn-primary" id="activateConfirm">Активировать</button>
           </div>
         </div>
 
+        <div class="card list-card">
+          <div class="list-row">
+            <span class="row-ic ic-pink"><svg class="ic"><use href="#i-lock"></use></svg></span>
+            <span class="row-label">Статус доступа</span>
+            <span class="badge" id="homeBadge">Нет ключа</span>
+          </div>
+          <div class="list-row">
+            <span class="row-ic ic-blue"><svg class="ic"><use href="#i-monitor"></use></svg></span>
+            <span class="row-label">Устройство</span>
+            <span class="badge" id="homeDevBadge">Ожидает активации</span>
+          </div>
+          <div class="list-row">
+            <span class="row-ic ic-violet"><svg class="ic"><use href="#i-apps"></use></svg></span>
+            <span class="row-label">Версия приложения</span>
+            <span class="row-value" id="homeVer">v6.0.0</span>
+          </div>
+        </div>
+
         <div class="card">
-          <div class="card-title">Приложения</div>
+          <div class="card-title">
+            <svg class="ic"><use href="#i-apps"></use></svg>
+            Приложения
+          </div>
           <div class="app-item">
-            <div class="app-icon">🖥</div>
+            <div class="app-icon"><svg class="ic"><use href="#i-monitor"></use></svg></div>
             <div class="app-info">
               <div class="app-name">Windows — AllahPlayer v6.0.0</div>
-              <div class="app-sub">Pink Edition · менеджер MuMu Player</div>
+              <div class="app-sub">Розовая серия · менеджер MuMu Player</div>
             </div>
-            <button class="btn btn-small" id="downloadBtn">📥 Скачать</button>
+            <button class="btn btn-small" id="downloadBtn">
+              <svg class="ic"><use href="#i-download"></use></svg>
+              Скачать
+            </button>
           </div>
         </div>
       </section>
 
       <!-- ================= Вкладка 2: Устройства ================= -->
       <section class="view" id="view-devices">
-        <div class="card">
-          <div class="card-title">Привязка устройства</div>
-          <div class="hwid-row">
-            <span class="hwid-label">HWID компьютера</span>
-            <code class="hwid-value" id="hwidValue">—</code>
+        <div class="card list-card">
+          <div class="card-title">
+            <svg class="ic"><use href="#i-gear"></use></svg>
+            Привязка устройства
           </div>
-          <div class="status-line" id="bindStatus">⚪ Ожидает активации</div>
-          <p class="hint">HWID формируется автоматически при первом входе в AllahPlayer.exe и привязывается к вашему ключу.</p>
-          <button class="btn btn-danger" id="resetHwidBtn">♻ Сбросить HWID</button>
+          <div class="list-row">
+            <span class="row-ic ic-pink"><svg class="ic"><use href="#i-monitor"></use></svg></span>
+            <span class="row-label">HWID компьютера</span>
+            <code class="row-value mono" id="hwidValue">—</code>
+          </div>
+          <div class="list-row">
+            <span class="row-ic ic-blue"><svg class="ic"><use href="#i-lock"></use></svg></span>
+            <span class="row-label">Привязка</span>
+            <span class="badge" id="bindStatus">Ожидает активации</span>
+          </div>
         </div>
+        <p class="hint">HWID формируется автоматически при первом входе в AllahPlayer.exe и привязывается к вашему ключу.</p>
+        <button class="btn btn-danger btn-wide" id="resetHwidBtn">
+          <svg class="ic"><use href="#i-reset"></use></svg>
+          Сбросить HWID
+        </button>
       </section>
 
       <!-- ================= Вкладка 3: Профиль ================= -->
       <section class="view" id="view-profile">
-        <div class="user-card">
-          <div class="avatar" id="profAvatar">A</div>
-          <div class="user-meta">
-            <div class="user-name" id="profName">Гость</div>
-            <div class="user-sub" id="profId">ID: —</div>
+        <div class="profile-head">
+          <div class="avatar-ring">
+            <div class="avatar avatar-lg" id="profAvatar">A</div>
           </div>
+          <div class="prof-name" id="profName">Гость</div>
+          <div class="prof-id" id="profId">ID: —</div>
         </div>
 
-        <div class="card">
-          <div class="card-title">Профиль</div>
-          <div class="info-row"><span>Имя</span><b id="infoName">—</b></div>
-          <div class="info-row"><span>Telegram ID</span><b id="infoId">—</b></div>
-          <div class="info-row"><span>Доступ до</span><b id="infoExp">—</b></div>
-          <div class="info-row"><span>Роль</span><b id="infoRole">Пользователь</b></div>
+        <div class="card list-card">
+          <div class="list-row">
+            <span class="row-ic ic-pink"><svg class="ic"><use href="#i-user"></use></svg></span>
+            <span class="row-label">Имя</span>
+            <span class="row-value" id="infoName">—</span>
+          </div>
+          <div class="list-row">
+            <span class="row-ic ic-violet"><svg class="ic"><use href="#i-hash"></use></svg></span>
+            <span class="row-label">Telegram ID</span>
+            <span class="row-value" id="infoId">—</span>
+          </div>
+          <div class="list-row">
+            <span class="row-ic ic-blue"><svg class="ic"><use href="#i-clock"></use></svg></span>
+            <span class="row-label">Доступ до</span>
+            <span class="row-value" id="infoExp">—</span>
+          </div>
+          <div class="list-row">
+            <span class="row-ic ic-green"><svg class="ic"><use href="#i-shield"></use></svg></span>
+            <span class="row-label">Роль</span>
+            <span class="row-value" id="infoRole">Пользователь</span>
+          </div>
         </div>
 
         <div class="card admin-card hidden" id="adminPanel">
-          <div class="card-title">⚡ Админ-панель</div>
+          <div class="card-title">
+            <svg class="ic"><use href="#i-zap"></use></svg>
+            Админ-панель
+          </div>
           <div class="btn-row wrap">
-            <button class="btn btn-primary" data-gen="7">+7 дней</button>
-            <button class="btn btn-primary" data-gen="30">+30 дней</button>
-            <button class="btn btn-primary" data-gen="0">Бессрочный</button>
+            <button class="btn btn-primary" data-gen="7"><svg class="ic"><use href="#i-plus"></use></svg>+7 дней</button>
+            <button class="btn btn-primary" data-gen="30"><svg class="ic"><use href="#i-plus"></use></svg>+30 дней</button>
+            <button class="btn btn-primary" data-gen="0"><svg class="ic"><use href="#i-plus"></use></svg>Бессрочный</button>
           </div>
           <div class="gen-output hidden" id="genOutput"></div>
 
-          <div class="card-title mt">Последние ключи</div>
+          <div class="card-title mt">
+            <svg class="ic"><use href="#i-key"></use></svg>
+            Последние ключи
+          </div>
           <div class="key-list" id="adminKeyList"></div>
         </div>
       </section>
@@ -115,9 +270,18 @@
 
     <nav class="tabbar">
       <span class="tab-indicator" id="tabIndicator"></span>
-      <button class="tab is-active" data-tab="home">🏠<span>Главная</span></button>
-      <button class="tab" data-tab="devices">💻<span>Устройства</span></button>
-      <button class="tab" data-tab="profile">👤<span>Профиль</span></button>
+      <button class="tab is-active" data-tab="home">
+        <svg class="ic"><use href="#i-home"></use></svg>
+        <span>Главная</span>
+      </button>
+      <button class="tab" data-tab="devices">
+        <svg class="ic"><use href="#i-monitor"></use></svg>
+        <span>Устройства</span>
+      </button>
+      <button class="tab" data-tab="profile">
+        <svg class="ic"><use href="#i-user"></use></svg>
+        <span>Профиль</span>
+      </button>
     </nav>
   </div>
 

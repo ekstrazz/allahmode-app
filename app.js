@@ -18,7 +18,7 @@
     if (tg) {
       tg.ready();
       tg.expand();
-      try { tg.setHeaderColor("#0D0D12"); tg.setBackgroundColor("#0D0D12"); } catch (e) {}
+      try { tg.setHeaderColor("#0B0B10"); tg.setBackgroundColor("#0B0B10"); } catch (e) {}
     }
     const u = tg && tg.initDataUnsafe ? tg.initDataUnsafe.user : null;
     if (u) {
@@ -44,6 +44,13 @@
       el.style.backgroundImage = "";
       el.textContent = initials();
     }
+  }
+
+  // Тактильный отклик Telegram (безопасен вне Telegram).
+  function haptic(style) {
+    try {
+      if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred(style || "light");
+    } catch (e) {}
   }
 
   /* ---------------------------------------------------------------- Supabase */
@@ -121,12 +128,17 @@
   }
 
   /* ---------------------------------------------------------------- tabs */
-  function switchTab(name) {
+  function setIndicator(idx) {
+    const ind = $("tabIndicator");
+    if (ind) ind.style.transform = "translateX(" + Math.max(0, idx) * 100 + "%)";
+  }
+
+  function switchTab(name, quiet) {
+    if (!quiet) haptic("light");
     document.querySelectorAll(".view").forEach((v) => v.classList.toggle("is-active", v.id === "view-" + name));
     const tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
     tabs.forEach((t) => t.classList.toggle("is-active", t.dataset.tab === name));
-    const idx = tabs.findIndex((t) => t.dataset.tab === name);
-    $("tabIndicator").style.transform = "translateX(" + Math.max(0, idx) * 100 + "%)";
+    setIndicator(tabs.findIndex((t) => t.dataset.tab === name));
   }
 
   /* ---------------------------------------------------------------- data */
@@ -153,6 +165,11 @@
   }
 
   /* ---------------------------------------------------------------- render */
+  function setEyeIcon() {
+    const use = $("eyeIcon") && $("eyeIcon").querySelector("use");
+    if (use) use.setAttribute("href", reveal ? "#i-eye-off" : "#i-eye");
+  }
+
   function renderHome() {
     paintAvatar($("homeAvatar"));
     $("homeName").textContent = fullName();
@@ -162,6 +179,16 @@
     const badge = $("homeBadge");
     badge.textContent = st.text;
     badge.className = "badge " + st.cls;
+
+    const dev = $("homeDevBadge");
+    if (myKey && myKey.hwid) {
+      dev.textContent = "Привязано к ПК";
+      dev.className = "badge ok";
+    } else {
+      dev.textContent = "Ожидает активации";
+      dev.className = "badge";
+    }
+    $("homeVer").textContent = cfg.APP_VERSION || "v6.0.0";
 
     if (myKey) {
       const code = myKey.key_code || "—";
@@ -173,6 +200,7 @@
       $("keyValue").textContent = "— нет ключа —";
       $("keyExp").textContent = "Активируйте ключ, чтобы начать";
     }
+    setEyeIcon();
   }
 
   function renderDevices() {
@@ -180,11 +208,11 @@
     $("hwidValue").textContent = shortHwid(hwid);
     const line = $("bindStatus");
     if (hwid) {
-      line.textContent = "🔒 Привязано к ПК";
-      line.className = "status-line ok";
+      line.textContent = "Привязано к ПК";
+      line.className = "badge ok";
     } else {
-      line.textContent = "⚪ Ожидает активации";
-      line.className = "status-line no";
+      line.textContent = "Ожидает активации";
+      line.className = "badge";
     }
     $("resetHwidBtn").disabled = !myKey || !hwid;
   }
@@ -215,16 +243,16 @@
     }
     $("adminKeyList").innerHTML = rows
       .map((r) => {
-        const status = r.is_banned ? "заблокирован" : isExpired(r.expires_at) ? "истёк" : "активен";
-        const bound = r.hwid ? "🔒 ПК" : "⚪ нет ПК";
+        const status = r.is_banned ? "Заблокирован" : isExpired(r.expires_at) ? "Истёк" : "Активен";
+        const bound = r.hwid ? "Привязан к ПК" : "Без привязки";
         return (
           '<div class="key-item">' +
           '<div class="row1"><code>' + esc(r.key_code) + "</code><span>" + status + "</span></div>" +
           '<div class="meta">до ' + esc(fmtExp(r.expires_at)) + " · " + bound +
-          (r.owner_tg_id ? " · TG " + esc(r.owner_tg_id) : "") + "</div>" +
+          (r.owner_tg_id ? " · Telegram " + esc(r.owner_tg_id) : "") + "</div>" +
           '<div class="row2">' +
-          '<button class="mini" data-act="reset" data-key="' + esc(r.key_code) + '">♻ Сбросить HWID</button>' +
-          '<button class="mini ban" data-act="ban" data-key="' + esc(r.key_code) + '">⛔ Блок</button>' +
+          '<button class="mini" data-act="reset" data-key="' + esc(r.key_code) + '"><svg class="ic"><use href="#i-reset"></use></svg>Сбросить HWID</button>' +
+          '<button class="mini ban" data-act="ban" data-key="' + esc(r.key_code) + '"><svg class="ic"><use href="#i-ban"></use></svg>Заблокировать</button>' +
           "</div></div>"
         );
       })
@@ -328,30 +356,39 @@
     document.querySelectorAll(".tab").forEach((t) => t.addEventListener("click", () => switchTab(t.dataset.tab)));
 
     $("refreshBtn").addEventListener("click", () => {
+      haptic("light");
       toast("Обновлено");
       loadAll();
     });
     $("eyeBtn").addEventListener("click", () => {
+      haptic("light");
       reveal = !reveal;
       renderHome();
     });
-    $("copyBtn").addEventListener("click", copyKey);
-    $("activateBtn").addEventListener("click", () => $("activateBox").classList.toggle("open"));
-    $("activateConfirm").addEventListener("click", activateKey);
+    $("copyBtn").addEventListener("click", () => { haptic("medium"); copyKey(); });
+    $("activateBtn").addEventListener("click", () => {
+      haptic("light");
+      $("activateBox").classList.toggle("open");
+    });
+    $("activateConfirm").addEventListener("click", () => { haptic("medium"); activateKey(); });
     $("activateInput").addEventListener("input", (e) => {
       e.target.value = e.target.value.toUpperCase();
     });
     $("activateInput").addEventListener("keydown", (e) => {
       if (e.key === "Enter") activateKey();
     });
-    $("resetHwidBtn").addEventListener("click", resetHwid);
-    $("downloadBtn").addEventListener("click", downloadApp);
+    $("resetHwidBtn").addEventListener("click", () => { haptic("medium"); resetHwid(); });
+    $("downloadBtn").addEventListener("click", () => { haptic("light"); downloadApp(); });
 
     $("adminPanel").addEventListener("click", (e) => {
       const gen = e.target.closest("[data-gen]");
-      if (gen) return adminGenerate(parseInt(gen.dataset.gen, 10));
+      if (gen) {
+        haptic("medium");
+        return adminGenerate(parseInt(gen.dataset.gen, 10));
+      }
       const act = e.target.closest("[data-act]");
       if (!act) return;
+      haptic("light");
       if (act.dataset.act === "reset") {
         if (confirm("Сбросить HWID для " + act.dataset.key + "?")) adminPatch(act.dataset.key, { hwid: null }, "HWID сброшен");
       } else if (act.dataset.act === "ban") {
@@ -364,7 +401,7 @@
   function boot() {
     initTelegram();
     wire();
-    switchTab("home");
+    switchTab("home", true);
     loadAll();
   }
 
