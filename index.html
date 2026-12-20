@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no" />
+  <meta name="theme-color" content="#0D0D12" />
+  <title>AllahMode · Pink Edition</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="glow glow-a"></div>
+  <div class="glow glow-b"></div>
+
+  <div id="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span class="brand-text">AllahMode</span>
+        <span class="brand-badge">Pink Edition</span>
+      </div>
+      <button id="refreshBtn" class="icon-btn" title="Обновить">⟳</button>
+    </header>
+
+    <main id="views">
+      <!-- ================= Вкладка 1: Главная ================= -->
+      <section class="view is-active" id="view-home">
+        <div class="user-card">
+          <div class="avatar" id="homeAvatar">A</div>
+          <div class="user-meta">
+            <div class="user-name" id="homeName">Гость</div>
+            <div class="user-sub" id="homeId">ID: —</div>
+          </div>
+          <span class="badge" id="homeBadge">Нет ключа</span>
+        </div>
+
+        <div class="card key-card">
+          <div class="card-title">Ваш ключ доступа</div>
+          <div class="key-row">
+            <code class="key-value" id="keyValue">— нет ключа —</code>
+            <button class="icon-btn" id="eyeBtn" title="Показать / скрыть">👁</button>
+          </div>
+          <div class="key-exp" id="keyExp">Активен до: —</div>
+          <div class="btn-row">
+            <button class="btn btn-primary" id="copyBtn">📋 Скопировать ключ</button>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-ghost" id="activateBtn">🔁 Активировать другой ключ</button>
+          </div>
+          <div class="activate-box" id="activateBox">
+            <input class="input" id="activateInput" placeholder="ALLAH-XXXX-XXXX-XXXX" autocomplete="off" />
+            <button class="btn btn-primary" id="activateConfirm">Активировать</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Приложения</div>
+          <div class="app-item">
+            <div class="app-icon">🖥</div>
+            <div class="app-info">
+              <div class="app-name">Windows — AllahPlayer v6.0.0</div>
+              <div class="app-sub">Pink Edition · менеджер MuMu Player</div>
+            </div>
+            <button class="btn btn-small" id="downloadBtn">📥 Скачать</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= Вкладка 2: Устройства ================= -->
+      <section class="view" id="view-devices">
+        <div class="card">
+          <div class="card-title">Привязка устройства</div>
+          <div class="hwid-row">
+            <span class="hwid-label">HWID компьютера</span>
+            <code class="hwid-value" id="hwidValue">—</code>
+          </div>
+          <div class="status-line" id="bindStatus">⚪ Ожидает активации</div>
+          <p class="hint">HWID формируется автоматически при первом входе в AllahPlayer.exe и привязывается к вашему ключу.</p>
+          <button class="btn btn-danger" id="resetHwidBtn">♻ Сбросить HWID</button>
+        </div>
+      </section>
+
+      <!-- ================= Вкладка 3: Профиль ================= -->
+      <section class="view" id="view-profile">
+        <div class="user-card">
+          <div class="avatar" id="profAvatar">A</div>
+          <div class="user-meta">
+            <div class="user-name" id="profName">Гость</div>
+            <div class="user-sub" id="profId">ID: —</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Профиль</div>
+          <div class="info-row"><span>Имя</span><b id="infoName">—</b></div>
+          <div class="info-row"><span>Telegram ID</span><b id="infoId">—</b></div>
+          <div class="info-row"><span>Доступ до</span><b id="infoExp">—</b></div>
+          <div class="info-row"><span>Роль</span><b id="infoRole">Пользователь</b></div>
+        </div>
+
+        <div class="card admin-card hidden" id="adminPanel">
+          <div class="card-title">⚡ Админ-панель</div>
+          <div class="btn-row wrap">
+            <button class="btn btn-primary" data-gen="7">+7 дней</button>
+            <button class="btn btn-primary" data-gen="30">+30 дней</button>
+            <button class="btn btn-primary" data-gen="0">Бессрочный</button>
+          </div>
+          <div class="gen-output hidden" id="genOutput"></div>
+
+          <div class="card-title mt">Последние ключи</div>
+          <div class="key-list" id="adminKeyList"></div>
+        </div>
+      </section>
+    </main>
+
+    <nav class="tabbar">
+      <span class="tab-indicator" id="tabIndicator"></span>
+      <button class="tab is-active" data-tab="home">🏠<span>Главная</span></button>
+      <button class="tab" data-tab="devices">💻<span>Устройства</span></button>
+      <button class="tab" data-tab="profile">👤<span>Профиль</span></button>
+    </nav>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
