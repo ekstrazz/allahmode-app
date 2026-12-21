@@ -188,7 +188,7 @@
       dev.textContent = "Ожидает активации";
       dev.className = "badge";
     }
-    $("homeVer").textContent = cfg.APP_VERSION || "v6.0.0";
+    $("homeVer").textContent = cfg.APP_VERSION || "v7.6.0";
 
     if (myKey) {
       const code = myKey.key_code || "—";
@@ -371,6 +371,11 @@
       $("activateBox").classList.toggle("open");
     });
     $("activateConfirm").addEventListener("click", () => { haptic("medium"); activateKey(); });
+    $("proCtaBtn").addEventListener("click", () => {
+      haptic("medium");
+      $("activateBox").classList.add("open");
+      $("activateInput").focus();
+    });
     $("activateInput").addEventListener("input", (e) => {
       e.target.value = e.target.value.toUpperCase();
     });

@@ -7,7 +7,7 @@ window.ALLAH_CONFIG = {
   KEY_PREFIX: "ALLAH",
   ADMIN_ID: 8542084945,
   BOT_USERNAME: "allahmode_key_bot",
-  APP_VERSION: "v6.0.0",
-  // Ссылка на скачивание AllahPlayer.exe (укажите прямой URL при публикации билда).
-  DOWNLOAD_URL: ""
+  APP_VERSION: "v7.6.0",
+  // Ссылка на скачивание AllahPlayer.exe (прямой URL релиза v7.6.0).
+  DOWNLOAD_URL: "https://github.com/ekstrazz/allahmode-app/releases/download/v7.6.0/AllahPlayer.exe"
 };

@@ -1,4 +1,4 @@
-/* AllahMode Pink Edition — премиальный неоново-розовый стиль Mini App */
+/* AllahMode (Розовая серия) — премиальный неоново-розовый стиль Mini App */
 :root {
   --bg: #0B0B10;
   --bg-2: #14141D;
@@ -219,6 +219,22 @@ body { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
 .eye-btn { width: 46px; height: 46px; border-radius: 14px; }
 .eye-btn .ic { width: 20px; height: 20px; }
 .key-exp { color: var(--muted); font-size: 12px; margin-top: 11px; line-height: 1.5; overflow-wrap: anywhere; }
+
+/* ---------------------------------------------------------- Сравнение тарифов 🆓 Free vs 💎 PRO */
+.plan-card { border-color: rgba(255, 42, 133, 0.35); }
+.plan-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+.plan-col {
+  background: rgba(11, 11, 16, .55);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 12px 12px 14px;
+}
+.plan-col.pro { border-color: var(--pink-glow); box-shadow: 0 0 22px rgba(255, 42, 133, .16); }
+.plan-name { font-weight: 800; font-size: 14px; }
+.plan-col.pro .plan-name { color: var(--pink-2); text-shadow: 0 0 14px var(--pink-glow); }
+.plan-note { color: var(--muted); font-size: 11px; margin-top: 2px; }
+.plan-list { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.plan-list li { font-size: 12px; line-height: 1.4; color: var(--text); overflow-wrap: anywhere; }
 
 /* ---------------------------------------------------------- Кнопки */
 .btn {
